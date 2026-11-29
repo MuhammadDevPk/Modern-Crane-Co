@@ -31,6 +31,9 @@ Now review ur code as a staff vetern engineer find flaws, bugs, udefinied, usele
 AI Response: ![alt text](image.png)
 
 
+## Prompt 4:
+And also please improve the button spacing, like move module buttons within the navbar header and create the net parameters buttons from module box to the top horizontal line in proper horizontal way so that we get a huge space on the screen. And then in row screen, we have to show all the cards in just one screen, like all three views and also the table in proper like we can decrease their sizes so that we can see show all of them, but we have to show them in the full screen with the table and all the stuff so that the the mechanic don't have to scroll down.
+
 ## One Time the AI Was Wrong and How I Caught It:
 What went wrong: While planning CraneDrawingService, the AI gave me formulas for crane weight (0.28 × Span × √Capacity) and wheel load. It also labeled clearances taken from the sample drawing (235 mm side gap, 200 mm roof gap, and 620 mm hook gap) as fixed rules
 
