@@ -13,9 +13,15 @@ const props = withDefaults(defineProps<Props>(), {
 
 const isVertical = computed(() => props.dimension.orientation === 'vertical');
 
+const effectiveTextX = computed(() =>
+    isVertical.value && props.dimension.text_x > props.dimension.x1
+        ? props.dimension.text_x + 10
+        : props.dimension.text_x,
+);
+
 const textTransform = computed(() =>
     isVertical.value
-        ? `rotate(-90, ${props.dimension.text_x}, ${props.dimension.text_y})`
+        ? `rotate(-90, ${effectiveTextX.value}, ${props.dimension.text_y})`
         : undefined,
 );
 
@@ -50,14 +56,14 @@ const endMarkerUrl = computed(() => `url(#${props.markerPrefix}-arrow-end)`);
             v-if="isNarrowClearance"
             :x1="midpointX"
             :y1="dimension.y1"
-            :x2="dimension.text_x"
+            :x2="effectiveTextX"
             :y2="dimension.text_y + 2"
             stroke="#1d4ed8"
             stroke-width="1"
             stroke-dasharray="3 2"
         />
         <text
-            :x="dimension.text_x"
+            :x="effectiveTextX"
             :y="dimension.text_y"
             :transform="textTransform"
             text-anchor="middle"
@@ -67,7 +73,7 @@ const endMarkerUrl = computed(() => `url(#${props.markerPrefix}-arrow-end)`);
             font-weight="600"
             paint-order="stroke"
             stroke="#ffffff"
-            stroke-width="4"
+            stroke-width="5"
             stroke-linejoin="round"
         >
             {{ dimension.label }}
