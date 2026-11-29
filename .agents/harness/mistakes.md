@@ -28,3 +28,8 @@
 - **What went wrong:** In `side_elevation`, the fixed `wheelbase` dimension at `SIDE_RAIL_Y + 46` intersected the hanging hook (`hookTipY`); in `front_elevation`, `girder_depth` and `lifting_height` shared the same `x` axis and `side_clearance` text crossed `total_column_height`.
 - **How it was caught:** Coordinate calculation review across all 4 corner extremes (`6m/22m` span x `3m/12m` lift).
 - **Rule to prevent recurrence:** Position `side_elevation` `wheelbase` dynamically below `max(railY + 46, hookTipY + 26)`, separate adjacent vertical dimension columns horizontally, and assert non-overlap + margin bounds in unit tests.
+
+### [2026-11-29] Missing Tailwind Classes & Oversized Vue Component
+- **What went wrong:** New `.vue` files created while `vp dev` was already running lacked explicit `@source '../js'` coverage in `resources/css/app.css`, leaving newly introduced utility classes unstyled; `Workspace.vue` also exceeded 300 lines.
+- **How it was caught:** User visual inspection comparing Image 2 against Image 1, plus `wc -l` check.
+- **Rule to prevent recurrence:** Declare `@source '../js';` in `resources/css/app.css`, decompose any `.vue` file approaching 300 lines into reusable sub-components/composables, and verify `wc -l resources/js/**/*.vue` stays `<= 300`.

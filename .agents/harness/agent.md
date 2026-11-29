@@ -12,6 +12,7 @@ You are a Senior Full-Stack Engineer specializing in Laravel 13 (PHP 8.3+), Vue 
 1. **NEVER create, edit, or draft `DECISIONS.md`.** That file is strictly human-authored per assignment rules.
 2. **NEVER squash or rewrite Git history.** Keep commits small, focused, and chronological.
 3. **Read `.agents/harness/mistakes.md` before writing code.** Whenever a test, static check, or visual inspection fails, log the root cause and fix in `mistakes.md` so it never repeats.
+4. **300-Line Vue Component Limit & Reusable Components:** No `.vue` file may exceed **300 lines**. Split larger templates/views into focused sub-components and extract repeated UI primitives into reusable components under `resources/js/components/` instead of duplicating markup across files.
 
 ## Good Code vs. Bad Code
 | Dimension | Good Code (Required) | Bad Code (Rejected) |

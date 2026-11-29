@@ -31,6 +31,8 @@ public function after(): array
 ## 2. Vue 3.5, TypeScript & Inertia v3
 
 * Always use `<script setup lang="ts">` with explicit `defineProps<Props>()` and `defineEmits<{ ... }>()`.
+* **300-Line Component Ceiling:** Every `.vue` file MUST remain **at or below 300 lines**. Whenever a page or drawing component exceeds 300 lines, decompose it into focused sub-components (e.g., separate views, form sections, and individual orthographic SVG panels).
+* **Reusable Components (DRY UI):** Extract repeated UI blocks (form input fields, badges, saved-design cards, SVG `<marker>` defs, dimension lines) into reusable components under `resources/js/components/` instead of duplicating markup across files.
 * Mirror backend API responses in `resources/js/types/crane.ts`. Never use `any`.
 * Use native `fetch` via `resources/js/lib/api.ts` (since `axios` is not installed). Always send `Accept: application/json` and `Content-Type: application/json`, and parse `422` `{ errors }` into reactive field errors.
 * **UI Styling (Tailwind v4):** High-contrast Light Mode engineering aesthetic (`bg-white`, `bg-slate-50`, `border-slate-300`, `text-slate-900`, crisp monospace numbers `font-mono tabular-nums`, minimal accent color like `#1d4ed8` or `#b91c1c` for dimension lines/actions). Include clean `@media print` classes so Print/Save PDF hides the sidebar and prints only the drawing sheet + Technical Data table.
