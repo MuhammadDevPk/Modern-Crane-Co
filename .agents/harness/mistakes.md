@@ -18,3 +18,13 @@
 - **How it was caught:**
 - **Rule to prevent recurrence:**
 -->
+
+### [2026-11-29] Fixed-Pixel Hoist Height Exceeded Hook Clearance at Low Scale
+- **What went wrong:** In `CraneDrawingService::buildFrontElevation()`, clamping `trolleyHeightPx`, `hoistHeightPx`, and `hookHeightPx` with fixed pixel minimums (`8px + 12px + 12px`) exceeded `0.62 m * scale` (`17.25 px`) on `22m / 12m` cranes, pushing `wire_rope.y2` below `hook.tip_y`.
+- **How it was caught:** Staff engineer arithmetic trace on `10t / 22m / 12m` and `1t / 22m / 3m` extremes.
+- **Rule to prevent recurrence:** Partition `hookClearancePx` proportionally (`20%` trolley, `35%` hoist, `20%` wire rope, `25%` hook) so vertical sum always equals `1.0 * hookClearancePx` and test vertical monotonicity across all min/max combinations.
+
+### [2026-11-29] Dimension Line & Hook Collisions in Side/Front Elevations
+- **What went wrong:** In `side_elevation`, the fixed `wheelbase` dimension at `SIDE_RAIL_Y + 46` intersected the hanging hook (`hookTipY`); in `front_elevation`, `girder_depth` and `lifting_height` shared the same `x` axis and `side_clearance` text crossed `total_column_height`.
+- **How it was caught:** Coordinate calculation review across all 4 corner extremes (`6m/22m` span x `3m/12m` lift).
+- **Rule to prevent recurrence:** Position `side_elevation` `wheelbase` dynamically below `max(railY + 46, hookTipY + 26)`, separate adjacent vertical dimension columns horizontally, and assert non-overlap + margin bounds in unit tests.

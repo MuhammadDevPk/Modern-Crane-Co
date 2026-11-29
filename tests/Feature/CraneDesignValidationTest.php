@@ -128,3 +128,26 @@ test('cross-field validation allows boundary combinations at 10t or 18m', functi
     '10t at 22m' => [10.0, 22.0],
     '15t at 18m' => [15.0, 18.0],
 ]);
+
+test('cross-field validation does not duplicate errors when fields already fail range rules', function (): void {
+    $response = $this->postJson('/_test/generate-drawing', [
+        'capacity_tonnes' => 20,
+        'span_meters' => 25,
+        'lifting_height_meters' => 6,
+    ])->assertUnprocessable()
+        ->assertJsonValidationErrors(['capacity_tonnes', 'span_meters']);
+
+    $spanErrors = $response->json('errors.span_meters');
+    expect($spanErrors)->toHaveCount(1)
+        ->and($spanErrors[0])->not->toContain('exceed typical single-girder limits');
+});
+
+test('non-scalar array inputs are rejected safely without server errors', function (): void {
+    $this->postJson('/_test/save-crane-design', [
+        'title' => '   ',
+        'capacity_tonnes' => ['invalid'],
+        'span_meters' => ['invalid'],
+        'lifting_height_meters' => ['invalid'],
+    ])->assertUnprocessable()
+        ->assertJsonValidationErrors(['title', 'capacity_tonnes', 'span_meters', 'lifting_height_meters']);
+});

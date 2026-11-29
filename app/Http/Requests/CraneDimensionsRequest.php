@@ -41,6 +41,10 @@ abstract class CraneDimensionsRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
+                if ($validator->errors()->hasAny(['capacity_tonnes', 'span_meters'])) {
+                    return;
+                }
+
                 if (
                     is_numeric($this->input('capacity_tonnes'))
                     && is_numeric($this->input('span_meters'))
