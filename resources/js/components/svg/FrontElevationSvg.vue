@@ -30,7 +30,7 @@ defineExpose({ svgRef });
             :viewBox="`0 0 ${view.viewBox.width} ${view.viewBox.height}`"
             role="img"
             :aria-label="`Front elevation drawing for ${title}`"
-            class="block h-auto w-full bg-white select-none"
+            class="mx-auto block h-auto max-h-[300px] w-full bg-white select-none"
         >
             <SvgMarkersDefs prefix="front" />
 

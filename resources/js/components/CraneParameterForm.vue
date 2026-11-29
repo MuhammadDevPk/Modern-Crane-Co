@@ -42,165 +42,183 @@ const spanFieldError = computed(
             (message) => !message.includes('single-girder limits'),
         ),
 );
+
+const hasTopBanner = computed(
+    () =>
+        props.editingDesignId !== null ||
+        Boolean(crossFieldError.value) ||
+        Boolean(props.requestError) ||
+        Boolean(props.statusMessage),
+);
 </script>
 
 <template>
     <section
         aria-labelledby="config-heading"
-        class="rounded-xl border border-slate-200 bg-white p-6"
+        class="rounded-xl border border-slate-200 bg-white px-4 py-3"
     >
+        <h2 id="config-heading" class="sr-only">Crane Parameters</h2>
+
         <div
-            class="mb-5 flex items-center justify-between gap-3 border-b border-slate-200 pb-3.5"
+            v-if="hasTopBanner"
+            class="mb-2.5 flex flex-wrap items-center gap-2 border-b border-slate-100 pb-2"
         >
-            <h2
-                id="config-heading"
-                class="text-sm font-semibold tracking-wide text-slate-900 uppercase"
-            >
-                Crane Parameters
-            </h2>
             <AppBadge
                 v-if="editingDesignId !== null"
                 tone="emerald"
                 pill
-                class="max-w-44"
+                class="max-w-64"
                 :title="`Editing: ${editingDesignTitle}`"
             >
                 <span class="truncate">Editing: {{ editingDesignTitle }}</span>
             </AppBadge>
-        </div>
 
-        <div
-            v-if="crossFieldError"
-            role="alert"
-            class="mb-5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-900"
-        >
-            {{ crossFieldError }}
-        </div>
+            <div
+                v-if="crossFieldError"
+                role="alert"
+                class="rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-900"
+            >
+                {{ crossFieldError }}
+            </div>
 
-        <div
-            v-if="requestError"
-            role="alert"
-            class="mb-5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-900"
-        >
-            {{ requestError }}
-        </div>
+            <div
+                v-if="requestError"
+                role="alert"
+                class="rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-900"
+            >
+                {{ requestError }}
+            </div>
 
-        <div
-            v-if="statusMessage"
-            role="status"
-            aria-live="polite"
-            class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-sm font-medium text-emerald-900"
-        >
-            {{ statusMessage }}
+            <div
+                v-if="statusMessage"
+                role="status"
+                aria-live="polite"
+                class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900"
+            >
+                {{ statusMessage }}
+            </div>
         </div>
 
         <form
             novalidate
             aria-labelledby="config-heading"
-            class="space-y-4"
+            class="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-12"
             @submit.prevent="emit('saveOrUpdate')"
         >
-            <FormInputField
-                id="crane-title"
-                name="title"
-                label="Design Title"
-                type="text"
-                :model-value="form.title"
-                :maxlength="255"
-                placeholder="e.g., Assembly Bay 1 Crane"
-                hint="Required when saving (max 255 characters)."
-                :error="fieldErrors.title?.[0]"
-                @update:model-value="emit('updateField', 'title', $event)"
-                @clear-error="emit('clearError', 'title')"
-            />
+            <div class="sm:col-span-2 lg:col-span-3">
+                <FormInputField
+                    id="crane-title"
+                    name="title"
+                    label="Design Title"
+                    type="text"
+                    compact
+                    :model-value="form.title"
+                    :maxlength="255"
+                    placeholder="e.g., Assembly Bay 1 Crane"
+                    :error="fieldErrors.title?.[0]"
+                    @update:model-value="emit('updateField', 'title', $event)"
+                    @clear-error="emit('clearError', 'title')"
+                />
+            </div>
 
-            <FormInputField
-                id="crane-capacity"
-                name="capacity_tonnes"
-                label="Capacity (tonnes)"
-                type="number"
-                :model-value="form.capacity_tonnes"
-                range-label="1–15 t"
-                :step="0.1"
-                :min="1"
-                :max="15"
-                required
-                :error="fieldErrors.capacity_tonnes?.[0]"
-                :has-cross-error="Boolean(crossFieldError)"
-                @update:model-value="
-                    emit('updateField', 'capacity_tonnes', $event)
-                "
-                @clear-error="emit('clearError', 'capacity_tonnes')"
-            />
+            <div class="lg:col-span-2">
+                <FormInputField
+                    id="crane-capacity"
+                    name="capacity_tonnes"
+                    label="Capacity (t)"
+                    type="number"
+                    compact
+                    :model-value="form.capacity_tonnes"
+                    range-label="1–15"
+                    :step="0.1"
+                    :min="1"
+                    :max="15"
+                    required
+                    :error="fieldErrors.capacity_tonnes?.[0]"
+                    :has-cross-error="Boolean(crossFieldError)"
+                    @update:model-value="
+                        emit('updateField', 'capacity_tonnes', $event)
+                    "
+                    @clear-error="emit('clearError', 'capacity_tonnes')"
+                />
+            </div>
 
-            <FormInputField
-                id="crane-span"
-                name="span_meters"
-                label="Span (meters)"
-                type="number"
-                :model-value="form.span_meters"
-                range-label="6–22 m"
-                :step="0.1"
-                :min="6"
-                :max="22"
-                required
-                :error="spanFieldError"
-                :has-cross-error="Boolean(crossFieldError)"
-                @update:model-value="emit('updateField', 'span_meters', $event)"
-                @clear-error="emit('clearError', 'span_meters')"
-            />
+            <div class="lg:col-span-2">
+                <FormInputField
+                    id="crane-span"
+                    name="span_meters"
+                    label="Span (m)"
+                    type="number"
+                    compact
+                    :model-value="form.span_meters"
+                    range-label="6–22"
+                    :step="0.1"
+                    :min="6"
+                    :max="22"
+                    required
+                    :error="spanFieldError"
+                    :has-cross-error="Boolean(crossFieldError)"
+                    @update:model-value="
+                        emit('updateField', 'span_meters', $event)
+                    "
+                    @clear-error="emit('clearError', 'span_meters')"
+                />
+            </div>
 
-            <FormInputField
-                id="crane-lift"
-                name="lifting_height_meters"
-                label="Lifting Height (meters)"
-                type="number"
-                :model-value="form.lifting_height_meters"
-                range-label="3–12 m"
-                :step="0.1"
-                :min="3"
-                :max="12"
-                required
-                :error="fieldErrors.lifting_height_meters?.[0]"
-                @update:model-value="
-                    emit('updateField', 'lifting_height_meters', $event)
-                "
-                @clear-error="emit('clearError', 'lifting_height_meters')"
-            />
+            <div class="lg:col-span-2">
+                <FormInputField
+                    id="crane-lift"
+                    name="lifting_height_meters"
+                    label="Lift Height (m)"
+                    type="number"
+                    compact
+                    :model-value="form.lifting_height_meters"
+                    range-label="3–12"
+                    :step="0.1"
+                    :min="3"
+                    :max="12"
+                    required
+                    :error="fieldErrors.lifting_height_meters?.[0]"
+                    @update:model-value="
+                        emit('updateField', 'lifting_height_meters', $event)
+                    "
+                    @clear-error="emit('clearError', 'lifting_height_meters')"
+                />
+            </div>
 
-            <div class="space-y-3 pt-2">
-                <div class="grid grid-cols-2 gap-3">
-                    <button
-                        type="button"
-                        :disabled="isBusy"
-                        class="rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-                        @click="emit('generatePreview')"
-                    >
-                        {{ isPreviewing ? 'Generating…' : 'Generate Preview' }}
-                    </button>
+            <div
+                class="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-3 lg:justify-end lg:pt-5"
+            >
+                <button
+                    type="button"
+                    :disabled="isBusy"
+                    class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    @click="emit('generatePreview')"
+                >
+                    {{ isPreviewing ? 'Generating…' : 'Generate Preview' }}
+                </button>
 
-                    <button
-                        type="submit"
-                        :disabled="isBusy"
-                        class="rounded-lg bg-emerald-700 px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        {{
-                            isSaving
-                                ? 'Saving…'
-                                : editingDesignId !== null
-                                  ? 'Update Design'
-                                  : 'Save Design'
-                        }}
-                    </button>
-                </div>
+                <button
+                    type="submit"
+                    :disabled="isBusy"
+                    class="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    {{
+                        isSaving
+                            ? 'Saving…'
+                            : editingDesignId !== null
+                              ? 'Update Design'
+                              : 'Save Design'
+                    }}
+                </button>
 
                 <button
                     type="button"
                     :disabled="isBusy"
-                    class="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
                     @click="emit('reset')"
                 >
-                    New / Reset
+                    Reset
                 </button>
             </div>
         </form>

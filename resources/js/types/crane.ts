@@ -1,3 +1,5 @@
+export type WorkspaceSection = 'dashboard' | 'designer' | 'designs';
+
 export interface CraneInputs {
     capacity_tonnes: number;
     span_meters: number;

@@ -30,7 +30,7 @@ defineExpose({ svgRef });
             :viewBox="`0 0 ${view.viewBox.width} ${view.viewBox.height}`"
             role="img"
             :aria-label="`Side elevation drawing for ${title}`"
-            class="mx-auto block h-auto w-full max-w-[540px] bg-white select-none"
+            class="mx-auto block h-auto max-h-[195px] w-full bg-white select-none"
         >
             <SvgMarkersDefs prefix="side" />
 

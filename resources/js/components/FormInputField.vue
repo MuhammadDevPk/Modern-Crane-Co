@@ -17,6 +17,7 @@ interface Props {
     min?: number;
     max?: number;
     step?: number;
+    compact?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -31,6 +32,7 @@ const props = withDefaults(defineProps<Props>(), {
     min: undefined,
     max: undefined,
     step: undefined,
+    compact: false,
 });
 
 const emit = defineEmits<{
@@ -66,15 +68,19 @@ function handleInput(event: Event): void {
 </script>
 
 <template>
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col" :class="compact ? 'gap-1' : 'gap-1.5'">
         <div class="flex items-baseline justify-between gap-2">
-            <label :for="id" class="text-sm font-medium text-slate-800">
+            <label
+                :for="id"
+                class="font-medium text-slate-800"
+                :class="compact ? 'text-xs leading-4' : 'text-sm'"
+            >
                 {{ label }}
             </label>
             <span
                 v-if="rangeLabel"
                 :id="`${id}-hint`"
-                class="font-mono text-xs text-slate-500"
+                class="font-mono text-[11px] text-slate-500"
             >
                 {{ rangeLabel }}
             </span>
@@ -94,8 +100,9 @@ function handleInput(event: Event): void {
             :placeholder="placeholder"
             :aria-invalid="isInvalid ? 'true' : undefined"
             :aria-describedby="describedBy"
-            class="w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700"
+            class="w-full rounded-lg border bg-white text-slate-900 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700"
             :class="[
+                compact ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2.5 text-sm',
                 type === 'number' ? 'font-mono tabular-nums' : '',
                 isInvalid
                     ? 'border-red-500 ring-1 ring-red-200'
@@ -105,7 +112,7 @@ function handleInput(event: Event): void {
         />
 
         <span
-            v-if="hint && !rangeLabel && !error"
+            v-if="hint && !rangeLabel && !error && !compact"
             :id="`${id}-hint`"
             class="text-xs text-slate-500"
         >
@@ -115,7 +122,7 @@ function handleInput(event: Event): void {
         <p
             v-if="error"
             :id="`${id}-error`"
-            class="text-xs font-medium text-red-700"
+            class="text-[11px] leading-tight font-medium text-red-700"
         >
             {{ error }}
         </p>

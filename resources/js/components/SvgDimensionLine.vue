@@ -69,7 +69,7 @@ const endMarkerUrl = computed(() => `url(#${props.markerPrefix}-arrow-end)`);
             text-anchor="middle"
             fill="#1e40af"
             font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-            font-size="15"
+            font-size="16"
             font-weight="600"
             paint-order="stroke"
             stroke="#ffffff"

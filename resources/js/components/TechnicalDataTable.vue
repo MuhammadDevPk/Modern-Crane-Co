@@ -76,10 +76,10 @@ function confidenceTone(level: ConfidenceLevel): BadgeTone {
         aria-labelledby="tech-table-heading"
         class="overflow-hidden rounded-xl border border-slate-200 bg-white"
     >
-        <div class="border-b border-slate-200 bg-slate-50/70 px-4 py-3.5 sm:px-5">
+        <div class="border-b border-slate-200 bg-slate-50/70 px-4 py-2">
             <h3
                 id="tech-table-heading"
-                class="text-xs font-semibold tracking-wide text-slate-900 uppercase"
+                class="text-[11px] font-semibold tracking-wide text-slate-900 uppercase"
             >
                 Technical Data &amp; Geometric Assumptions
             </h3>
@@ -91,31 +91,31 @@ function confidenceTone(level: ConfidenceLevel): BadgeTone {
             aria-labelledby="tech-table-heading"
             class="overflow-x-auto"
         >
-            <table class="w-full border-collapse text-left text-xs">
+            <table class="w-full border-collapse text-left text-[11px]">
                 <caption class="sr-only">
                     Crane input specifications, derived geometric parameters,
                     estimate indicators, confidence levels, and engineering
                     sources.
                 </caption>
                 <thead
-                    class="bg-slate-50 text-[11px] tracking-wide text-slate-600 uppercase"
+                    class="bg-slate-50 text-[10px] tracking-wide text-slate-600 uppercase"
                 >
                     <tr class="border-b border-slate-200">
-                        <th scope="col" class="w-40 px-3 py-2.5 font-semibold sm:px-4">
+                        <th scope="col" class="w-32 px-2.5 py-1.5 font-semibold">
                             Parameter
                         </th>
-                        <th scope="col" class="w-36 px-3 py-2.5 font-semibold">
+                        <th scope="col" class="w-28 px-2 py-1.5 font-semibold">
                             Value
                         </th>
-                        <th scope="col" class="w-20 px-3 py-2.5 font-semibold">
+                        <th scope="col" class="w-16 px-2 py-1.5 font-semibold">
                             Basis
                         </th>
-                        <th scope="col" class="w-24 px-3 py-2.5 font-semibold">
+                        <th scope="col" class="w-20 px-2 py-1.5 font-semibold">
                             Confidence
                         </th>
                         <th
                             scope="col"
-                            class="min-w-[220px] px-3 py-2.5 font-semibold sm:px-4"
+                            class="min-w-[180px] px-2.5 py-1.5 font-semibold"
                         >
                             Source &amp; Notes
                         </th>
@@ -129,23 +129,23 @@ function confidenceTone(level: ConfidenceLevel): BadgeTone {
                     >
                         <th
                             scope="row"
-                            class="px-3 py-2.5 font-medium text-slate-900 sm:px-4"
+                            class="px-2.5 py-1.5 font-medium text-slate-900"
                         >
                             {{ row.label }}
                         </th>
                         <td
-                            class="px-3 py-2.5 font-mono whitespace-nowrap text-slate-900 tabular-nums"
+                            class="px-2 py-1.5 font-mono whitespace-nowrap text-slate-900 tabular-nums"
                         >
                             {{ row.valueText }}
                         </td>
-                        <td class="px-3 py-2.5 whitespace-nowrap">
+                        <td class="px-2 py-1.5 whitespace-nowrap">
                             <AppBadge
                                 :tone="row.isEstimate ? 'amber' : 'slate'"
                             >
                                 {{ row.isEstimate ? 'Estimate' : 'Input' }}
                             </AppBadge>
                         </td>
-                        <td class="px-3 py-2.5 whitespace-nowrap">
+                        <td class="px-2 py-1.5 whitespace-nowrap">
                             <AppBadge
                                 v-if="row.confidence"
                                 :tone="confidenceTone(row.confidence)"
@@ -155,7 +155,7 @@ function confidenceTone(level: ConfidenceLevel): BadgeTone {
                             </AppBadge>
                             <span v-else class="text-slate-400">—</span>
                         </td>
-                        <td class="px-3 py-2.5 leading-relaxed text-slate-600 sm:px-4">
+                        <td class="px-2.5 py-1.5 leading-snug text-slate-600">
                             {{ row.source }}
                         </td>
                     </tr>

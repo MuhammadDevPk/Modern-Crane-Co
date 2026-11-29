@@ -28,7 +28,7 @@ const toneClasses = computed(() => {
 
 <template>
     <span
-        class="inline-flex items-center border px-2.5 py-0.5 text-xs font-medium"
+        class="inline-flex items-center border px-2 py-0.5 text-[11px] font-medium"
         :class="[toneClasses, pill ? 'rounded-full' : 'rounded-md']"
     >
         <slot />

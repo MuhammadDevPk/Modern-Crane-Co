@@ -43,21 +43,27 @@ defineExpose({
 </script>
 
 <template>
-    <div class="space-y-6">
-        <FrontElevationSvg
-            ref="frontViewRef"
-            :view="drawing.views.front_elevation"
-            :title="displayTitle"
-        />
-        <SideElevationSvg
-            ref="sideViewRef"
-            :view="drawing.views.side_elevation"
-            :title="displayTitle"
-        />
-        <TopPlanSvg
-            ref="topViewRef"
-            :view="drawing.views.top_plan"
-            :title="displayTitle"
-        />
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-start">
+        <div class="space-y-3 lg:col-span-7">
+            <FrontElevationSvg
+                ref="frontViewRef"
+                :view="drawing.views.front_elevation"
+                :title="displayTitle"
+            />
+            <TopPlanSvg
+                ref="topViewRef"
+                :view="drawing.views.top_plan"
+                :title="displayTitle"
+            />
+        </div>
+
+        <div class="space-y-3 lg:col-span-5">
+            <SideElevationSvg
+                ref="sideViewRef"
+                :view="drawing.views.side_elevation"
+                :title="displayTitle"
+            />
+            <slot name="table" />
+        </div>
     </div>
 </template>

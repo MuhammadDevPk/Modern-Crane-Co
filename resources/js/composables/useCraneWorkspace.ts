@@ -1,5 +1,4 @@
 import { computed, onMounted, reactive, ref } from 'vue';
-import type { WorkspaceSection } from '@/components/SidebarNav.vue';
 import {
     ApiValidationError,
     createCraneDesign,
@@ -15,6 +14,7 @@ import type {
     CraneFormPayload,
     EditableCraneForm,
     ValidationErrors,
+    WorkspaceSection,
 } from '@/types/crane';
 
 const DEFAULT_INPUTS: EditableCraneForm = {
