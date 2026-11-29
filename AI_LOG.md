@@ -1,6 +1,7 @@
-Tools used: Antigravity for coding, Gemini for planning and logic
+## Tools used: Antigravity for coding, Gemini for planning and logic
 
-Prompt 1: Build the backend for a Parametric Single-Girder Top-Running Overhead (EOT) Crane Drawing Generator in this Laravel + SQLite project. Do NOT build Vue frontend pages yet—focus strictly on database, validation.
+## Prompt 1:
+Build the backend for a Parametric Single-Girder Top-Running Overhead (EOT) Crane Drawing Generator in this Laravel + SQLite project. Do NOT build Vue frontend pages yet—focus strictly on database, validation.
 
 1. Database & Model
 - Ensure SQLite is configured cleanly (`database/database.sqlite`).
@@ -22,13 +23,15 @@ Prompt 1: Build the backend for a Parametric Single-Girder Top-Running Overhead 
 - Create `GenerateDrawingRequest` (`title` nullable|string|max:255) for live previewing, and `SaveCraneDesignRequest` (`title` required|string|max:255) for creating/updating saved designs.
 
 
-Prompt 2: we have to keep UI/UX like img 1 so it is clear where to create design where to see all etc. right now it is looking very bad see img 2. Also we have 1 rule. no vue component code is more than 300 lines. if it increases more than 300 then create sub component and also create reuseable components instead of duplicating code in multiple files. also set this rul 300 line rule and reuseable components in harness .md
+## Prompt 2:
+we have to keep UI/UX like img 1 so it is clear where to create design where to see all etc. right now it is looking very bad see img 2. Also we have 1 rule. no vue component code is more than 300 lines. if it increases more than 300 then create sub component and also create reuseable components instead of duplicating code in multiple files. also set this rul 300 line rule and reuseable components in harness .md
 
-Prompt 3: now review ur code as a staff vetern engineer find flaws, bugs, udefinied, useless, extra messy, buggy, bad, dead, orphan code
+## Prompt 3:
+Now review ur code as a staff vetern engineer find flaws, bugs, udefinied, useless, extra messy, buggy, bad, dead, orphan code
 AI Response: ![alt text](image.png)
 
 
-One Time the AI Was Wrong and How I Caught It
+## One Time the AI Was Wrong and How I Caught It:
 What went wrong: While planning CraneDrawingService, the AI gave me formulas for crane weight (0.28 × Span × √Capacity) and wheel load. It also labeled clearances taken from the sample drawing (235 mm side gap, 200 mm roof gap, and 620 mm hook gap) as fixed rules
 
 How I caught it: I did not see any formulas written in the assignment PDF, so I questioned the AI and asked where those rules came from. When I pushed back, the AI checked its own work and admitted that it had invented the weight formula (which did not even match the 8.9 t crane printed on the sample sheet) and wrongly treated one sample drawing's clearances as fixed rules.
