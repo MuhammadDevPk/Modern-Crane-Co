@@ -6,6 +6,7 @@
         "build": "vp build",
         "build:ssr": "vp build && vp build --ssr",
         "dev": "vp dev",
+        "launch": "composer install --no-interaction && npm install && node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('.env'))fs.copyFileSync('.env.example','.env');if(!fs.existsSync('database/database.sqlite'))fs.closeSync(fs.openSync('database/database.sqlite','w'));const env=fs.readFileSync('.env','utf8');if(/^APP_KEY=$/m.test(env))cp.execSync('php artisan key:generate --no-interaction',{stdio:'inherit'});\" && php artisan migrate --force --no-interaction && php artisan wayfinder:generate --no-interaction && npm run build && composer dev",
         "check": "vp check",
         "check:fix": "vp check --fix",
         "types:check": "vue-tsc --noEmit"
