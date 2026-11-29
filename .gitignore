@@ -26,7 +26,7 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-/.agents
+/.agents/skills
 /.amp
 /.claude
 /.codex
@@ -37,7 +37,7 @@ yarn-error.log
 /.kiro
 /.pi
 /.mcp.json
-/AGENTS.md
+# /AGENTS.md
 /CLAUDE.md
 /boost.json
 /opencode.json
