@@ -22,9 +22,10 @@ Prompt 1: Build the backend for a Parametric Single-Girder Top-Running Overhead 
 - Create `GenerateDrawingRequest` (`title` nullable|string|max:255) for live previewing, and `SaveCraneDesignRequest` (`title` required|string|max:255) for creating/updating saved designs.
 
 
+Prompt 2: we have to keep UI/UX like img 1 so it is clear where to create design where to see all etc. right now it is looking very bad see img 2. Also we have 1 rule. no vue component code is more than 300 lines. if it increases more than 300 then create sub component and also create reuseable components instead of duplicating code in multiple files. also set this rul 300 line rule and reuseable components in harness .md
 
-
-
+Prompt 3: now review ur code as a staff vetern engineer find flaws, bugs, udefinied, useless, extra messy, buggy, bad, dead, orphan code
+AI Response: ![alt text](image.png)
 
 
 One Time the AI Was Wrong and How I Caught It
